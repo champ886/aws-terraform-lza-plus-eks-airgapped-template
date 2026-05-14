@@ -1,0 +1,12 @@
+# -----------------------------------------------
+# Copy this file to terraform.tfvars and fill in
+# your values. Never commit terraform.tfvars to
+# version control.
+# -----------------------------------------------
+aws_region                    = "<AWS_REGION>"
+environment                   = "dev"
+workload_account_id           = "<WORKLOAD_ACCOUNT_ID>"
+workload_vpc_cidr             = "<VPC_CIDR>"
+workload_public_subnet_cidrs  = ["<PUBLIC_SUBNET_1_CIDR>", "<PUBLIC_SUBNET_2_CIDR>"]
+workload_private_subnet_cidrs = ["<PRIVATE_SUBNET_1_CIDR>", "<PRIVATE_SUBNET_2_CIDR>"]
+availability_zones            = ["<AZ_1>", "<AZ_2>"]

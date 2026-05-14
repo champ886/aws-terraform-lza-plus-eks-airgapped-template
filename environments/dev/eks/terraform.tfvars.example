@@ -1,0 +1,11 @@
+# -----------------------------------------------
+# Copy this file to terraform.tfvars and fill in
+# your values. Never commit terraform.tfvars to
+# version control.
+# Pass docker_hub_token via environment variable:
+#   export TF_VAR_docker_hub_token="your-token"
+# -----------------------------------------------
+aws_region          = "<AWS_REGION>"
+environment         = "dev"
+workload_account_id = "<WORKLOAD_ACCOUNT_ID>"
+docker_hub_username = "<DOCKER_HUB_USERNAME>"

@@ -1,0 +1,31 @@
+# -----------------------------------------------
+# ARGO CD APPLICATION — SAMPLE APP
+# Argo CD reads this from the root-app and
+# creates a child Application that syncs the
+# sample-app/ folder to the cluster
+# -----------------------------------------------
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: sample-app
+  namespace: argocd
+  labels:
+    environment: dev
+    managed-by: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: <WORKLOAD_ACCOUNT_ID>.dkr.ecr.<AWS_REGION>.amazonaws.com
+    chart: gitops-apps-dev
+    targetRevision: "0.0.1"
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: sample-app
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
